@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo Graphs Sample</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <style>
+    html, body, #app { height:100%; margin:0; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    // Visual representation is very important in the learning process of advanced topics :) 
+    const DATA = {
+      nodes: [{id:"A"},{id:"B"},{id:"C"},{id:"D"}],
+      edges: [
+        {source:"A", target:"B", weight:3},
+        {source:"A", target:"C"},
+        {source:"B", target:"C", weight:2},
+        {source:"C", target:"D", weight:7}
+      ]
+    };
+
+    const nodes = new vis.DataSet(DATA.nodes.map(n => ({ id:n.id, label:n.id })));
+    const edges = new vis.DataSet(DATA.edges.map((e,i) => ({
+      id:i, from:e.source, to:e.target, label: e.weight!==undefined? String(e.weight) : undefined,
+      arrows: "to" // arrow
+    })));
+
+    const container = document.getElementById("app");
+    const network = new vis.Network(container, { nodes, edges }, {
+      physics: { enabled: true },
+      interaction: { hover: true }
+    });
+  </script>
+</body>
+</html>
